@@ -1,102 +1,33 @@
-# Spec — Motor de Cálculo de Reembolso
+# Especificação: Motor de Cálculo de Reembolso
 
-**Versão:** 1.0 · **Status:** rascunho · **Última alteração:** `<data>`
+> **Status:** Rascunho inicial (ambiguidades principais resolvidas; demais seções em aberto para discussão).
 
-> **Regra de ouro deste arquivo:** ele descreve o QUÊ e o PORQUÊ. Nenhuma linha
-> aqui pode citar linguagem, biblioteca, classe, função ou estrutura de pasta.
-> Se apareceu solução, o lugar dela é o `plan.md`.
->
-> **Teste de aceitação da própria spec:** uma pessoa que nunca viu o projeto
-> consegue, lendo só este arquivo, verificar se o sistema está correto?
+## 1. Objetivo
+Calcular o valor reembolsável das despesas corporativas de um colaborador em um período de competência, emitindo a decisão e a justificativa para cada item.
 
----
+## 2. Interface (CLI)
+- Comando: `<comando> calcular --input <despesas.json> --output <resultado.json>`
+- Entrada: formato definido em `exemplos/despesas-exemplo.json`.
+- Saída: `[A DEFINIR — schema detalhado será especificado na próxima etapa]`
 
-## 1. Problema
+## 3. Ambiguidades Resolvidas (Política de Reembolso)
 
-<Duas ou três frases. Quem sofre hoje, com o quê, e por quê isso custa caro.>
-
-## 2. Objetivo
-
-<Uma frase. O que passa a ser verdade quando isto existir.>
-
-## 3. Fora de escopo
-
-<Lista explícita. Este bloco vale ponto: ele impede o agente de inventar feature
-e impede você de mover a trave depois.>
-
-- Não faz `<...>`
-- Não faz `<...>`
-
-## 4. Entrada e saída
-
-**Entrada:** conforme `exemplos/despesas-exemplo.json`. Campos e significado:
-
-| Campo | Tipo | Significado | Obrigatório |
+| # | Ambiguidade | Decisão | Justificativa |
 |---|---|---|---|
-| | | | |
+| 1 | Limite diário (Alimentação R$ 60 / Transporte R$ 80) | Soma todas as despesas da mesma categoria no mesmo dia | Evita burlar o teto diário dividindo gastos em múltiplos recibos |
+| 2 | Reembolso parcial (acima do limite) | Paga até o teto aplicável e corta o excedente | Interpretação padrão de teto corporativo sem penalizar o valor elegível |
+| 3 | Nota fiscal obrigatória "acima de R$ 100" | Exige NF apenas se `valor > 100.00` (R$ 100,00 passa), validado sobre o valor original antes do teto | "Acima de" é estritamente maior que; sem NF exigida, o item é inelegível |
+| 4 | Colaborador "em viagem" (+50% nos limites) | Considera em viagem se houver despesa de `hospedagem` aprovada no período | Na ausência de campo explícito na entrada, hospedagem aprovada comprova deslocamento |
+| 5 | Diárias de hospedagem (R$ 250/diária) | Extrai quantidade de diárias/noites da descrição; se ausente, assume 1 | Evita recusar hospedagens legítimas de múltiplos dias por falta de campo |
+| 6 | Estorno / Valor negativo | Despesas com `valor <= 0` são recusadas/ignoradas | Reembolso trata apenas despesas positivas; estornos são tratados fora do motor |
+| 7 | Duplicatas | Mesma `data` + `categoria` + `fornecedor` + `valor`: mantém a 1ª e recusa a 2ª | Evita pagamento em dobro sem penalizar o lançamento original |
+| 8 | Precisão decimal | Arredondamento para 2 casas decimais (`ROUND_HALF_UP`) | Padrão monetário brasileiro (centavos) |
+| 9 | Despesa em fim de semana | Elegível normalmente (sem restrição de dia útil) | A política não restringe reembolso a dias úteis |
+| 10 | Case-sensitivity de categoria | Normalizar categoria (lowercase) antes de validar | Evita recusa indevida por diferença de capitalização |
+| 11 | Fora do período / Categoria inválida | Recusa integralmente com justificativa | Itens 7 e 9 da política do RH |
 
-**Saída:** definida por mim. Estrutura e significado de cada campo:
+## 4. Requisitos Funcionais e Critérios de Aceite
+`[A DEFINIR]`
 
-| Campo | Tipo | Significado |
-|---|---|---|
-| | | |
-
-<Cole um exemplo de saída para uma entrada pequena. Vale mais que três parágrafos.>
-
-## 5. Regras de negócio
-
-Cada regra recebe um ID (`RN-001`, ...). As tasks vão referenciar esses IDs.
-
-### RN-001 — <nome da regra>
-
-**Regra:** <enunciado sem ambiguidade>
-**Origem:** política do RH, item `<n>`
-**Aceite:** <como verificar que está implementada — normalmente um caso concreto com números>
-
-### RN-002 — ...
-
----
-
-## 6. Ambiguidades identificadas e decisões
-
-> **Esta seção é o coração da spec e vale a maior parte dos 25 pontos do critério 1.**
-> Uma ambiguidade que você resolveu no código sem registrar aqui conta como
-> não resolvida.
-
-### AMB-001 — <o que a política deixou em aberto>
-
-**Texto original do RH:** "<citação literal>"
-**O que não está claro:** <as duas ou mais leituras possíveis>
-**Decisão:** <o que o sistema faz>
-**Justificativa:** <por quê — uma linha; critério de negócio, não de conveniência técnica>
-**Regra afetada:** RN-00X
-
-### AMB-002 — ...
-
-<A política tem no mínimo oito. Se você achou menos, releia
-`exemplos/despesas-exemplo.json` — cada item daquele arquivo existe por um motivo.>
-
----
-
-## 7. Casos de borda
-
-| Caso | Entrada | Comportamento esperado | Regra |
-|---|---|---|---|
-| | | | |
-
-## 8. Ordem de aplicação das regras
-
-<Quando duas regras incidem sobre a mesma despesa, qual vale primeiro? A ordem
-muda o resultado. Declarar isso separa spec boa de spec média.>
-
-## 9. Critérios de aceite
-
-O sistema está pronto quando:
-
-- [ ] <critério verificável, sem ler código>
-- [ ] <...>
-
-## 10. O que fica em aberto
-
-<Perguntas que você não conseguiu responder e a decisão provisória que tomou.
-Honestidade aqui vale ponto — spec que finge não ter buraco é spec que esconde buraco.>
+## 5. Fora de Escopo
+`[A DEFINIR]`

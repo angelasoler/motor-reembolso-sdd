@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+STAGED_CODE=$(git diff --cached --name-only -- 'src/' 'tests/' || true)
+
+if [ -n "$STAGED_CODE" ]; then
+  if command -v ruff >/dev/null 2>&1; then
+    ruff check .
+  fi
+  if command -v pytest >/dev/null 2>&1; then
+    pytest -q
+  fi
+fi
+
+STAGED_SESSIONS=$(git diff --cached --name-only -- 'docs/sessions/' || true)
+if [ -z "$STAGED_SESSIONS" ]; then
+  echo "ℹ️  Lembrete: verifique se a sessão atual foi exportada em docs/sessions/ (skill export-session)."
+fi
