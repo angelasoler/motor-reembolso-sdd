@@ -10,33 +10,21 @@ Ordem cronológica inversa: a mais recente primeiro.
 
 ---
 
-## D-002 — <título curto> · `<data>`
+## D-001 — Fechamento de lacunas de spec na revisão pré-código · `2026-12-15`
 
-**Gatilho:** <o que provocou: envelope lacrado / erro descoberto na implementação /
-ambiguidade que só apareceu ao testar / o Claude apontou uma contradição>
-
-**O que mudou na spec:** <de → para, citando o ID da regra>
-
-**Por quê:**
-
-**O que isso invalidou:** <requisitos, decisões técnicas, testes que caíram>
-
-**Tasks afetadas:** <as que precisaram ser refeitas + as novas criadas>
-
-**Custo:** <quantos arquivos tocados, quanto tempo>
-
----
-
-## D-001 — <título curto> · `<data>`
-
-**Gatilho:**
+**Gatilho:** Revisão da pré-estrutura SDD antes de iniciar a implementação.
 
 **O que mudou na spec:**
+- **Seção 2:** definido contrato explícito de entrada inválida, lista vazia e formato numérico JSON para valores monetários.
+- **Seção 3 e `RF-06`:** definida alocação FIFO para múltiplas despesas no mesmo dia/categoria (`parcial` quando recebe parte do saldo, `recusado` quando saldo restante é zero).
+- **Seção 3 e `RF-08`:** estornos (`valor <= 0`) constam em `itens` como `recusado`, mas são excluídos dos totalizadores (`total_solicitado`, `total_reembolsavel`, `total_recusado`).
+- **Seção 4 (`RF-03`, `RF-05`, `RF-07`):** explicitada ordem de precedência das regras, normalização de `fornecedor` (trim + minúsculas), eliminação da circularidade de `em_viagem` (aplicável ao período todo) e extração de diárias sem distinção de acento/caixa.
 
-**Por quê:**
+**Por quê:** Evitar ambiguidades de implementação em `engine.py` e garantir que a invariante `total_reembolsavel + total_recusado == total_solicitado` não seja quebrada por estornos (`d-009` em `exemplos/despesas-exemplo.json`).
 
-**O que isso invalidou:**
+**O que isso invalidou:** Nenhum código ainda (revisão pré-código); refinou o plano técnico e a quebra de tarefas em `tasks.md`.
 
-**Tasks afetadas:**
+**Tasks afetadas:** `T-001`..`T-007` reorganizadas em `T-001`..`T-009` para rastreabilidade 1:1 com os testes.
 
-**Custo:**
+**Custo:** 5 arquivos de documentação/harness ajustados antes da escrita de código.
+
