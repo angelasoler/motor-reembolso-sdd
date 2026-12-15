@@ -1,29 +1,30 @@
 # AGENTS.md
 
-## O projeto
-Motor de cálculo de reembolso de despesas corporativas. CLI que lê um JSON de despesas e emite um JSON com o valor reembolsável e a justificativa de cada item.
+Motor de cálculo de reembolso de despesas corporativas (CLI Python 3.12+ que lê JSON de despesas e emite JSON com valor reembolsável e justificativa).
 
-## Fonte da verdade
+## Mapa e Fonte da Verdade
 - `specs/001-motor-reembolso/spec.md` — **o quê** e **por quê** (regras de negócio)
-- `specs/001-motor-reembolso/plan.md` — **como** (stack e arquitetura)
-- `specs/001-motor-reembolso/tasks.md` — **ordem de execução** (`T-001`..`T-0NN`)
+- `specs/001-motor-reembolso/plan.md` — **como** (stack, arquitetura, testes)
+- `specs/001-motor-reembolso/tasks.md` — **ordem de execução** (`T-001`..`T-009`)
 - `specs/001-motor-reembolso/DECISIONS.md` — log de mudanças da spec
+- `src/reembolso/` — código-fonte | `tests/` — testes `pytest` | `docs/sessions/` — sessões exportadas
 
-## Regras de trabalho
+## Comandos
+```bash
+pip install -e ".[dev]"
+reembolso calcular --input exemplos/despesas-exemplo.json --output resultado.json
+pytest -q
+ruff check . && ruff format --check .
+```
+
+## Regras de Trabalho
 - Leia a task correspondente em `tasks.md` antes de implementar. Se não houver task, avise antes de codar.
 - Explicação no chat que não está na spec é **bug de spec**: pare, atualize `spec.md` e registre em `DECISIONS.md`.
-- Padrão de commit obrigatório: `feat(T-XXX): ...`, `test(T-XXX): ...`, `docs(spec): ...`, `docs(plan): ...`, `docs(tasks): ...`, `chore: ...`.
-- Nenhuma regra de negócio entra sem teste automatizado.
+- Commits obrigatórios (validados por hook): `feat(T-XXX): ...`, `fix(T-XXX): ...`, `test(T-XXX): ...`, `refactor(T-XXX): ...`, `docs(T-XXX): ...`, `docs(spec|plan|tasks|decisions|session|relatorio): ...`, `chore: ...`.
+- TDD: escreva o teste antes da implementação; nunca altere ou enfraqueça testes para fazê-los passar sem revisar a spec.
+- Use a abordagem mais simples que atende à spec (sem over-engineering; fora de escopo: banco, API web, GUI, integrações).
 - Ao fim de cada sessão, registre o resumo em `docs/sessions/NN-descricao.md` usando a skill `export-session`.
 
-## Stack e comandos
-- Linguagem: Python 3.12+
-- CLI: `reembolso calcular --input <arquivo.json> --output <resultado.json>`
-- Testes: `pytest`
-- Lint/format: `ruff check .` e `ruff format --check .`
+## Armadilhas (Quirks)
+- **Dinheiro:** use sempre `decimal.Decimal` (`ROUND_HALF_UP`, 2 casas) e `json.loads(..., parse_float=Decimal, parse_int=Decimal)` — nunca `float` em cálculos.
 
-## Convenções críticas
-- Valores monetários: usar sempre `decimal.Decimal` (`ROUND_HALF_UP`, 2 casas decimais) — nunca `float`.
-
-## Fora de escopo
-- Banco de dados, API web, interface gráfica ou integração com sistemas externos.

@@ -4,18 +4,15 @@ set -euo pipefail
 MSG_FILE="$1"
 FIRST_LINE="$(head -n 1 "$MSG_FILE")"
 
-PATTERN='^((feat|fix|test|refactor)\(T-[0-9]{3}\)|docs\((spec|plan|tasks|decisions|session|relatorio)\)|chore): .+'
+PATTERN='^((feat|fix|test|refactor|docs)\(T-[0-9]{3}\)|docs\((spec|plan|tasks|decisions|session|relatorio)\)|chore): .+'
 
 if ! [[ "$FIRST_LINE" =~ $PATTERN ]]; then
   echo "❌ Mensagem de commit fora do padrão SDD:"
   echo "   \"$FIRST_LINE\""
   echo ""
   echo "Use um dos formatos:"
-  echo "  - feat(T-001): descrição"
-  echo "  - test(T-001): descrição"
-  echo "  - docs(spec): descrição"
-  echo "  - docs(plan): descrição"
-  echo "  - docs(tasks): descrição"
+  echo "  - feat(T-001): descrição (ou fix/test/refactor/docs)"
+  echo "  - docs(spec|plan|tasks|decisions|session|relatorio): descrição"
   echo "  - chore: descrição"
   exit 1
 fi

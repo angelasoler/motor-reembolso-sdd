@@ -6,6 +6,7 @@ STAGED_CODE=$(git diff --cached --name-only -- 'src/' 'tests/' || true)
 if [ -n "$STAGED_CODE" ]; then
   if command -v ruff >/dev/null 2>&1; then
     ruff check .
+    ruff format --check .
   fi
   if command -v pytest >/dev/null 2>&1; then
     pytest -q
