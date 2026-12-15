@@ -23,7 +23,7 @@ ruff check . && ruff format --check .
 - Commits obrigatórios (validados por hook): `feat(T-XXX): ...`, `fix(T-XXX): ...`, `test(T-XXX): ...`, `refactor(T-XXX): ...`, `docs(T-XXX): ...`, `docs(spec|plan|tasks|decisions|session|relatorio): ...`, `chore: ...`.
 - TDD: escreva o teste antes da implementação; nunca altere ou enfraqueça testes para fazê-los passar sem revisar a spec.
 - Use a abordagem mais simples que atende à spec (sem over-engineering; fora de escopo: banco, API web, GUI, integrações).
-- Ao fim de cada sessão, registre o resumo em `docs/sessions/NN-descricao.md` usando a skill `export-session`.
+- Ao fim de cada sessão, exporte o histórico completo da conversa em `docs/sessions/NN-descricao.md` usando a skill `export-session`.
 
 ## Armadilhas (Quirks)
 - **Dinheiro:** use sempre `decimal.Decimal` (`ROUND_HALF_UP`, 2 casas) e `json.loads(..., parse_float=Decimal, parse_int=Decimal)` — nunca `float` em cálculos.
