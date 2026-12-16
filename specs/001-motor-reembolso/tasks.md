@@ -24,7 +24,7 @@
   - **Requisitos:** `RF-07`
   - **Critério de aceite:** `tests/test_rf07_hospedagem.py` passa cobrindo extração de `diaria(s)`/`noite(s)` (sem acento/caixa), fallback para 1 diária e teto com/sem viagem; `ruff check .` e `ruff format --check .` passam.
 
-- [ ] **T-007** — Serializador JSON de saída e CLI (`serializer.py`, `cli.py`)
+- [x] **T-007** — Serializador JSON de saída e CLI (`serializer.py`, `cli.py`)
   - **Requisitos:** `RF-08`, Seção 2 (CLI e saída)
   - **Critério de aceite:** `tests/test_rf08_cli_serializer.py` passa (exclusão de estornos dos totalizadores, invariante `total_reembolsavel + total_recusado == total_solicitado`, ordem dos itens, exit code ≠ 0 em erro) e `reembolso calcular --input ... --output ...` executa com sucesso.
 
@@ -32,8 +32,7 @@
   - **Requisitos:** `RF-01`..`RF-08`
   - **Critério de aceite:** `tests/test_e2e_exemplo.py` valida todos os 14 itens, `em_viagem`, totais e justificativas de `exemplos/despesas-exemplo.json`; `pytest`, `ruff check .` e `ruff format --check .` passam.
 
-- [ ] **T-009** — Atualizar `README.md` com instruções de instalação, execução e teste
-  - **Requisitos:** Entrega / Rubrica
+- [x] **T-009** — Atualizar `README.md` com instruções de instalação, execução e teste
   - **Critério de aceite:** Comandos documentados no `README.md` executam sem intervenção.
 
 ---
@@ -54,7 +53,7 @@
 | `RF-03`, `RF-04` | `T-004` | `tests/test_rf03_rf04_duplicatas_nf.py` | Concluída (`bffeae8`) |
 | `RF-05`, `RF-06` | `T-005` | `tests/test_rf05_rf06_viagem_tetos.py` | Concluída (`6ad504d`) |
 | `RF-07` | `T-006` | `tests/test_rf07_hospedagem.py` | Concluída (`3e60ebe`) |
-| `RF-08` | `T-007` | `tests/test_rf08_cli_serializer.py` | Pendente |
+| `RF-08` | `T-007` | `tests/test_rf08_cli_serializer.py` | Concluída (`edf5550`) |
 | `RF-01`..`RF-08` (E2E) | `T-008` | `tests/test_e2e_exemplo.py` | Pendente |
 
 
