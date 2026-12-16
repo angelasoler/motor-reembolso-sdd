@@ -10,7 +10,7 @@ Projeto desenvolvido para o **Desafio Prático — Spec Driven Development**.
 - `tests/` — testes automatizados
 - `docs/sessions/` — exports das sessões de trabalho
 - `docs/RELATORIO.md` — relatório final
-- `DESAFIO.md`, `RUBRICA.md`, `FAQ.md`, `exemplos/`, `template/` — materiais de referência do desafio
+- `exemplos/` — arquivo JSON de exemplo de entrada (`despesas-exemplo.json`)
 
 ## Como rodar
 
