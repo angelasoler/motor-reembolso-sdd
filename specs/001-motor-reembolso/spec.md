@@ -108,5 +108,10 @@ As regras são aplicadas nesta ordem fixa para que o motivo da recusa seja únic
   - **O que não está definido pela fonte de entrada:** O JSON de entrada não traz um campo explícito de viagem nem vínculo com autorização/solicitação de viagem em sistema externo de RH/viagens, além de não delimitar se o bônus de +50% deveria restringir-se apenas aos dias da viagem.
   - **Decisão provisória:** Inferir `em_viagem = true` a partir da existência de ao menos uma despesa de `hospedagem` elegível após `RF-02`, `RF-03` e `RF-04`, aplicando +50% para todo o período de competência.
   - **Cenário ideal / evolução futura:** Caso o contrato de entrada passe a incluir um campo explícito (ex.: `em_viagem` ou datas da viagem vindas de um sistema de gestão de viagens), a inferência por hospedagem deve ser substituída pela leitura direta desse dado oficial.
+- **Ambiguidade #6 (`RF-07` — Quantidade de diárias de hospedagem):**
+  - **O que não está definido pela fonte de entrada:** O JSON de entrada não possui campo numérico estruturado (`diarias` ou `check_in`/`check_out`) nem vínculo com o período oficial de deslocamento em um sistema externo de viagens/RH.
+  - **Decisão provisória:** Extrair a quantidade de diárias via texto livre da `descricao` (`diaria(s)`/`noite(s)`), com fallback para `1` quando ausente ou `<= 0`.
+  - **Cenário ideal / evolução futura:** Evoluir o contrato de entrada para incluir campo estruturado de diárias (substituindo o parsing de texto livre) e, idealmente, cruzar essa quantidade com os dias oficiais de viagem autorizados no sistema externo de viagens/RH.
+
 
 

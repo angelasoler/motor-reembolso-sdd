@@ -10,6 +10,23 @@ Ordem cronológica inversa: a mais recente primeiro.
 
 ---
 
+## D-003 — Registro da provisoriedade das diárias de hospedagem (Ambiguidade #6) · `2026-12-15`
+
+**Gatilho:** Revisão do usuário identificando que a extração de diárias por texto livre (`RF-07` / Ambiguidade #6) também é uma decisão provisória pela ausência de campo estruturado e de fonte externa de viagens.
+
+**O que mudou na spec:**
+- **Seção 6 (`O que fica em aberto`):** adicionada a Ambiguidade #6 (`RF-07`), documentando que o parsing de `descricao` com fallback para `1` é provisório enquanto o contrato de entrada não evolui para campo estruturado nem cruza com sistema externo de viagens/RH.
+
+**Por quê:** Tornar explícitas as limitações da fonte de dados atual (texto livre sem validação contra os dias oficiais da viagem).
+
+**O que isso invalidou:** Nenhum requisito funcional ou teste existente (`RF-07` permanece com o mesmo comportamento na v1.1).
+
+**Tasks afetadas:** Nenhuma.
+
+**Custo:** 2 arquivos de spec (`spec.md` e `DECISIONS.md`).
+
+---
+
 ## D-002 — Registro da seção "O que fica em aberto" para Ambiguidade #5 · `2026-12-15`
 
 **Gatilho:** Revisão do usuário identificando ausência da seção `O que fica em aberto` do template para registrar o caráter provisório da inferência de viagem (`RF-05` / Ambiguidade #5).
