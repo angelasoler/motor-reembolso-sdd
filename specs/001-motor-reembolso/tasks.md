@@ -36,3 +36,25 @@
   - **Requisitos:** Entrega / Rubrica
   - **Critério de aceite:** Comandos documentados no `README.md` executam sem intervenção.
 
+---
+
+## Fase 5 — Envelope (Dia 2)
+
+<Novas tasks a partir da mudança de requisito. Numeração continua a partir de T-010 — não renumere tasks anteriores.>
+
+---
+
+## Cobertura
+
+| Regra da spec | Task | Teste | Status |
+|---|---|---|---|
+| Infraestrutura | `T-001` | `tests/test_smoke.py` | Concluída (`771779d`) |
+| `RF-01` | `T-002` | `tests/test_rf01_parser.py` | Concluída (`c2f3d7c`) |
+| `RF-02` | `T-003` | `tests/test_rf02_elegibilidade.py` | Pendente |
+| `RF-03`, `RF-04` | `T-004` | `tests/test_rf03_rf04_duplicatas_nf.py` | Pendente |
+| `RF-05`, `RF-06` | `T-005` | `tests/test_rf05_rf06_viagem_tetos.py` | Pendente |
+| `RF-07` | `T-006` | `tests/test_rf07_hospedagem.py` | Pendente |
+| `RF-08` | `T-007` | `tests/test_rf08_cli_serializer.py` | Pendente |
+| `RF-01`..`RF-08` (E2E) | `T-008` | `tests/test_e2e_exemplo.py` | Pendente |
+
+
