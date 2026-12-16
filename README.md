@@ -14,8 +14,22 @@ Projeto desenvolvido para o **Desafio Prático — Spec Driven Development**.
 
 ## Como rodar
 
-*(A ser documentado após definição da stack no `plan.md`)*
+Requer **Python 3.12+**.
+
+```bash
+# 1. Instalar o pacote em modo editável com dependências de desenvolvimento
+pip install -e ".[dev]"
+
+# 2. Executar o cálculo de reembolso via CLI
+reembolso calcular --input exemplos/despesas-exemplo.json --output resultado.json
+```
 
 ## Como testar
 
-*(A ser documentado após definição da stack no `plan.md`)*
+```bash
+# Executar a suíte de testes
+pytest -q
+
+# Verificar lint e formatação
+ruff check . && ruff format --check .
+```
