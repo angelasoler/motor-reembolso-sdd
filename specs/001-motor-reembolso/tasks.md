@@ -12,15 +12,15 @@
   - **Requisitos:** `RF-02`
   - **Critério de aceite:** `tests/test_rf02_elegibilidade.py` passa cobrindo `valor <= 0`, data fora do período (bordas inclusivas) e categoria inválida; `ruff check .` e `ruff format --check .` passam.
 
-- [ ] **T-004** — Detecção de duplicatas e obrigatoriedade de Nota Fiscal (`engine.py`)
+- [x] **T-004** — Detecção de duplicatas e obrigatoriedade de Nota Fiscal (`engine.py`)
   - **Requisitos:** `RF-03`, `RF-04`
   - **Critério de aceite:** `tests/test_rf03_rf04_duplicatas_nf.py` passa cobrindo duplicidade com normalização de fornecedor e borda de NF (`100.00` vs `100.01`); `ruff check .` e `ruff format --check .` passam.
 
-- [ ] **T-005** — Identificação de viagem e tetos diários FIFO (`engine.py`)
+- [x] **T-005** — Identificação de viagem e tetos diários FIFO (`engine.py`)
   - **Requisitos:** `RF-05`, `RF-06`
   - **Critério de aceite:** `tests/test_rf05_rf06_viagem_tetos.py` passa cobrindo viagem (+50% no período inteiro), alocação FIFO, `parcial` vs `recusado` quando o saldo zera; `ruff check .` e `ruff format --check .` passam.
 
-- [ ] **T-006** — Limite de hospedagem por diária (`engine.py`)
+- [x] **T-006** — Limite de hospedagem por diária (`engine.py`)
   - **Requisitos:** `RF-07`
   - **Critério de aceite:** `tests/test_rf07_hospedagem.py` passa cobrindo extração de `diaria(s)`/`noite(s)` (sem acento/caixa), fallback para 1 diária e teto com/sem viagem; `ruff check .` e `ruff format --check .` passam.
 
@@ -51,9 +51,9 @@
 | Infraestrutura | `T-001` | `tests/test_smoke.py` | Concluída (`771779d`) |
 | `RF-01` | `T-002` | `tests/test_rf01_parser.py` | Concluída (`c2f3d7c`) |
 | `RF-02` | `T-003` | `tests/test_rf02_elegibilidade.py` | Concluída |
-| `RF-03`, `RF-04` | `T-004` | `tests/test_rf03_rf04_duplicatas_nf.py` | Pendente |
-| `RF-05`, `RF-06` | `T-005` | `tests/test_rf05_rf06_viagem_tetos.py` | Pendente |
-| `RF-07` | `T-006` | `tests/test_rf07_hospedagem.py` | Pendente |
+| `RF-03`, `RF-04` | `T-004` | `tests/test_rf03_rf04_duplicatas_nf.py` | Concluída (`bffeae8`) |
+| `RF-05`, `RF-06` | `T-005` | `tests/test_rf05_rf06_viagem_tetos.py` | Concluída (`6ad504d`) |
+| `RF-07` | `T-006` | `tests/test_rf07_hospedagem.py` | Concluída (`3e60ebe`) |
 | `RF-08` | `T-007` | `tests/test_rf08_cli_serializer.py` | Pendente |
 | `RF-01`..`RF-08` (E2E) | `T-008` | `tests/test_e2e_exemplo.py` | Pendente |
 
