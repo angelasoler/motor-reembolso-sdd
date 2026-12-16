@@ -10,6 +10,23 @@ Ordem cronológica inversa: a mais recente primeiro.
 
 ---
 
+## D-002 — Registro da seção "O que fica em aberto" para Ambiguidade #5 · `2026-12-15`
+
+**Gatilho:** Revisão do usuário identificando ausência da seção `O que fica em aberto` do template para registrar o caráter provisório da inferência de viagem (`RF-05` / Ambiguidade #5).
+
+**O que mudou na spec:**
+- **Seção 6 (`O que fica em aberto`):** adicionada documentando que a inferência de `em_viagem` via `hospedagem` elegível é provisória pela ausência de campo explícito ou fonte externa oficial de viagens no JSON de entrada.
+
+**Por quê:** Tornar explícita a limitação da fonte de dados atual e o que mudaria caso o contrato passasse a receber o status/período oficial de viagem.
+
+**O que isso invalidou:** Nenhum requisito funcional ou teste existente (`RF-05` permanece com o mesmo comportamento na v1.1).
+
+**Tasks afetadas:** Nenhuma.
+
+**Custo:** 2 arquivos de spec (`spec.md` e `DECISIONS.md`).
+
+---
+
 ## D-001 — Fechamento de lacunas de spec na revisão pré-código · `2026-12-15`
 
 **Gatilho:** Revisão da pré-estrutura SDD antes de iniciar a implementação.

@@ -103,3 +103,10 @@ As regras são aplicadas nesta ordem fixa para que o motivo da recusa seja únic
 - Não valida autenticidade fiscal de notas fiscais (confia no booleano `tem_nota_fiscal`).
 - Não converte moedas estrangeiras (assume valores em BRL).
 
+## 6. O que fica em aberto
+- **Ambiguidade #5 (`RF-05` — Identificação de viagem):**
+  - **O que não está definido pela fonte de entrada:** O JSON de entrada não traz um campo explícito de viagem nem vínculo com autorização/solicitação de viagem em sistema externo de RH/viagens, além de não delimitar se o bônus de +50% deveria restringir-se apenas aos dias da viagem.
+  - **Decisão provisória:** Inferir `em_viagem = true` a partir da existência de ao menos uma despesa de `hospedagem` elegível após `RF-02`, `RF-03` e `RF-04`, aplicando +50% para todo o período de competência.
+  - **Cenário ideal / evolução futura:** Caso o contrato de entrada passe a incluir um campo explícito (ex.: `em_viagem` ou datas da viagem vindas de um sistema de gestão de viagens), a inferência por hospedagem deve ser substituída pela leitura direta desse dado oficial.
+
+
