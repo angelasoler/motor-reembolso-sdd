@@ -1,6 +1,6 @@
 # Tarefas: Motor de Cálculo de Reembolso
 
-- [ ] **T-001** — Estrutura do pacote Python (`pyproject.toml` com `setuptools`, `src/reembolso/`, configuração de `pytest` e `ruff`)
+- [x] **T-001** — Estrutura do pacote Python (`pyproject.toml` com `setuptools`, `src/reembolso/`, configuração de `pytest` e `ruff`)
   - **Requisitos:** Infraestrutura do projeto
   - **Critério de aceite:** `pip install -e ".[dev]"`, `pytest`, `ruff check .` e `ruff format --check .` executam sem erro.
 

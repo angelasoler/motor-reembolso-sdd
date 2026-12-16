@@ -40,6 +40,7 @@ __pycache__/
 target/
 bin/
 obj/
+*.egg-info/
 
 # Claude Code — configuracao local de maquina.
 # ATENCAO: CLAUDE.md NAO entra aqui. Ele e artefato entregavel e deve ser commitado.
