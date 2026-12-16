@@ -4,7 +4,7 @@
   - **Requisitos:** Infraestrutura do projeto
   - **Critério de aceite:** `pip install -e ".[dev]"`, `pytest`, `ruff check .` e `ruff format --check .` executam sem erro.
 
-- [ ] **T-002** — Modelos de dados e parser/normalizador (`models.py`, `parser.py`)
+- [x] **T-002** — Modelos de dados e parser/normalizador (`models.py`, `parser.py`)
   - **Requisitos:** `RF-01`, Contrato de entrada inválida / lista vazia
   - **Critério de aceite:** `tests/test_rf01_parser.py` passa (parsing `Decimal` sem `float`, normalização de categoria, arredondamento `ROUND_HALF_UP`, erro em entrada inválida); `ruff check .` e `ruff format --check .` passam.
 
