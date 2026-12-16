@@ -8,7 +8,7 @@
   - **Requisitos:** `RF-01`, Contrato de entrada inválida / lista vazia
   - **Critério de aceite:** `tests/test_rf01_parser.py` passa (parsing `Decimal` sem `float`, normalização de categoria, arredondamento `ROUND_HALF_UP`, erro em entrada inválida); `ruff check .` e `ruff format --check .` passam.
 
-- [ ] **T-003** — Validação de elegibilidade básica (`engine.py`)
+- [x] **T-003** — Validação de elegibilidade básica (`engine.py`)
   - **Requisitos:** `RF-02`
   - **Critério de aceite:** `tests/test_rf02_elegibilidade.py` passa cobrindo `valor <= 0`, data fora do período (bordas inclusivas) e categoria inválida; `ruff check .` e `ruff format --check .` passam.
 
@@ -50,7 +50,7 @@
 |---|---|---|---|
 | Infraestrutura | `T-001` | `tests/test_smoke.py` | Concluída (`771779d`) |
 | `RF-01` | `T-002` | `tests/test_rf01_parser.py` | Concluída (`c2f3d7c`) |
-| `RF-02` | `T-003` | `tests/test_rf02_elegibilidade.py` | Pendente |
+| `RF-02` | `T-003` | `tests/test_rf02_elegibilidade.py` | Concluída |
 | `RF-03`, `RF-04` | `T-004` | `tests/test_rf03_rf04_duplicatas_nf.py` | Pendente |
 | `RF-05`, `RF-06` | `T-005` | `tests/test_rf05_rf06_viagem_tetos.py` | Pendente |
 | `RF-07` | `T-006` | `tests/test_rf07_hospedagem.py` | Pendente |
