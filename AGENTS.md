@@ -11,6 +11,7 @@ Motor de c√°lculo de reembolso de despesas corporativas (CLI Python 3.12+ que l√
 
 ## Comandos
 ```bash
+git config core.hooksPath .githooks
 pip install -e ".[dev]"
 reembolso calcular --input exemplos/despesas-exemplo.json --output resultado.json
 pytest -q

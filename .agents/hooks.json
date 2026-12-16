@@ -1,0 +1,11 @@
+{
+  "setup-git-hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "git -C .. config core.hooksPath .githooks && chmod +x ../.githooks/commit-msg ../.githooks/pre-commit && printf '{}'",
+        "timeout": 10
+      }
+    ]
+  }
+}
