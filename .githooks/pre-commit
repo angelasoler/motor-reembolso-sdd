@@ -15,5 +15,6 @@ fi
 
 STAGED_SESSIONS=$(git diff --cached --name-only -- 'docs/sessions/' || true)
 if [ -z "$STAGED_SESSIONS" ]; then
-  echo "ℹ️  Lembrete: verifique se a sessão atual foi exportada em docs/sessions/ (skill export-session)."
+  echo "❌ Erro: é obrigatório exportar e adicionar a sessão em docs/sessions/ (skill export-session) antes de commitar." >&2
+  exit 1
 fi
