@@ -15,6 +15,11 @@ fi
 
 STAGED_SESSIONS=$(git diff --cached --name-only -- 'docs/sessions/' || true)
 if [ -z "$STAGED_SESSIONS" ]; then
-  echo "❌ Erro: é obrigatório exportar e adicionar a sessão em docs/sessions/ (skill export-session) antes de commitar." >&2
-  exit 1
+  if [ "${SKIP_SESSION_CHECK:-0}" = "1" ]; then
+    echo "⚠️  Bypass explícito (SKIP_SESSION_CHECK=1): commit intermediário sem export em docs/sessions/. Exporte ao fim da sessão."
+  else
+    echo "❌ Erro: é obrigatório exportar e adicionar a sessão em docs/sessions/ (skill export-session) antes de commitar." >&2
+    echo "   Para commit intermediário na mesma sessão, use: SKIP_SESSION_CHECK=1 git commit ..." >&2
+    exit 1
+  fi
 fi
