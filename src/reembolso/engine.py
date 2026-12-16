@@ -1,5 +1,6 @@
 """Motor de regras de cálculo de reembolso (RF-02 a RF-07)."""
 
+from datetime import date
 from decimal import Decimal
 
 from reembolso.models import (
@@ -10,6 +11,7 @@ from reembolso.models import (
 )
 
 ZERO = Decimal("0.00")
+LIMITE_SEM_NF = Decimal("100.00")
 
 CATEGORIAS_PERMITIDAS: frozenset[str] = frozenset(
     {
@@ -70,3 +72,55 @@ def avaliar_elegibilidade_basica(
             elegiveis.append((idx, despesa))
 
     return elegiveis, recusados
+
+
+def filtrar_duplicatas(
+    elegiveis: list[tuple[int, DespesaEntrada]],
+) -> tuple[list[tuple[int, DespesaEntrada]], dict[int, ItemResultado]]:
+    """Aplica RF-03: mantém a 1ª ocorrência por (data, categoria, fornecedor normalizado, valor)."""
+    vistos: set[tuple[date, str, str, Decimal]] = set()
+    restantes: list[tuple[int, DespesaEntrada]] = []
+    recusados: dict[int, ItemResultado] = {}
+
+    for idx, despesa in elegiveis:
+        chave = (
+            despesa.data,
+            despesa.categoria,
+            despesa.fornecedor.strip().lower(),
+            despesa.valor,
+        )
+        if chave in vistos:
+            recusados[idx] = ItemResultado(
+                id=despesa.id,
+                status="recusado",
+                valor_original=despesa.valor,
+                valor_reembolsado=ZERO,
+                justificativa="Despesa duplicada (mesma data, categoria, fornecedor e valor).",
+            )
+        else:
+            vistos.add(chave)
+            restantes.append((idx, despesa))
+
+    return restantes, recusados
+
+
+def filtrar_nota_fiscal(
+    elegiveis: list[tuple[int, DespesaEntrada]],
+) -> tuple[list[tuple[int, DespesaEntrada]], dict[int, ItemResultado]]:
+    """Aplica RF-04: recusa despesas com valor > 100.00 sem nota fiscal."""
+    restantes: list[tuple[int, DespesaEntrada]] = []
+    recusados: dict[int, ItemResultado] = {}
+
+    for idx, despesa in elegiveis:
+        if despesa.valor > LIMITE_SEM_NF and not despesa.tem_nota_fiscal:
+            recusados[idx] = ItemResultado(
+                id=despesa.id,
+                status="recusado",
+                valor_original=despesa.valor,
+                valor_reembolsado=ZERO,
+                justificativa="Nota fiscal obrigatoria para despesas acima de R$ 100,00.",
+            )
+        else:
+            restantes.append((idx, despesa))
+
+    return restantes, recusados
