@@ -28,9 +28,14 @@
   - **Requisitos:** `RF-08`, Seção 2 (CLI e saída)
   - **Critério de aceite:** `tests/test_rf08_cli_serializer.py` passa (exclusão de estornos dos totalizadores, invariante `total_reembolsavel + total_recusado == total_solicitado`, ordem dos itens, exit code ≠ 0 em erro) e `reembolso calcular --input ... --output ...` executa com sucesso.
 
-- [ ] **T-008** — Teste E2E com `exemplos/despesas-exemplo.json`
-  - **Requisitos:** `RF-01`..`RF-08`
-  - **Critério de aceite:** `tests/test_e2e_exemplo.py` valida todos os 14 itens, `em_viagem`, totais e justificativas de `exemplos/despesas-exemplo.json`; `pytest`, `ruff check .` e `ruff format --check .` passam.
+- [ ] **T-008** — Teste E2E via CLI com `exemplos/despesas-exemplo.json`
+  - **Requisitos:** `RF-01`..`RF-08`, Seção 2 (CLI e saída)
+  - **Critério de aceite:** `tests/test_e2e_exemplo.py` executa a CLI real (`reembolso calcular --input exemplos/despesas-exemplo.json --output <tmp>`) via `subprocess` (exit code `0`) e valida no JSON gerado:
+    - `colaborador` e `periodo` idênticos à entrada;
+    - `em_viagem == true`, `total_solicitado == 1861.84` (excluindo estorno `d-009`), `total_reembolsavel == 866.43`, `total_recusado == 995.41` e invariante `total_reembolsavel + total_recusado == total_solicitado`;
+    - ordem exata (`d-001`..`d-014`), `status`, `valor_original` e `valor_reembolsado` de cada um dos 14 itens;
+    - justificativas não vazias e coerentes com o motivo de cada recusa (precedência `RF-02` → `RF-03` → `RF-04`: `d-005` categoria, `d-008` período, `d-009` estorno/valor, `d-007` duplicidade, `d-004` e `d-013` nota fiscal);
+    - `pytest -q`, `ruff check .` e `ruff format --check .` passam.
 
 - [x] **T-009** — Atualizar `README.md` com instruções de instalação, execução e teste
   - **Critério de aceite:** Comandos documentados no `README.md` executam sem intervenção.
