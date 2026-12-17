@@ -54,7 +54,7 @@
 |---|---|---|---|
 | Infraestrutura | `T-001` | `tests/test_smoke.py` | Concluída (`771779d`) |
 | `RF-01` | `T-002` | `tests/test_rf01_parser.py` | Concluída (`c2f3d7c`) |
-| `RF-02` | `T-003` | `tests/test_rf02_elegibilidade.py` | Concluída |
+| `RF-02` | `T-003` | `tests/test_rf02_elegibilidade.py` | Concluída (`4040078`) |
 | `RF-03`, `RF-04` | `T-004` | `tests/test_rf03_rf04_duplicatas_nf.py` | Concluída (`bffeae8`) |
 | `RF-05`, `RF-06` | `T-005` | `tests/test_rf05_rf06_viagem_tetos.py` | Concluída (`6ad504d`) |
 | `RF-07` | `T-006` | `tests/test_rf07_hospedagem.py` | Concluída (`3e60ebe`) |
