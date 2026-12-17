@@ -28,7 +28,7 @@
   - **Requisitos:** `RF-08`, Seção 2 (CLI e saída)
   - **Critério de aceite:** `tests/test_rf08_cli_serializer.py` passa (exclusão de estornos dos totalizadores, invariante `total_reembolsavel + total_recusado == total_solicitado`, ordem dos itens, exit code ≠ 0 em erro) e `reembolso calcular --input ... --output ...` executa com sucesso.
 
-- [ ] **T-008** — Teste E2E via CLI com `exemplos/despesas-exemplo.json`
+- [x] **T-008** — Teste E2E via CLI com `exemplos/despesas-exemplo.json`
   - **Requisitos:** `RF-01`..`RF-08`, Seção 2 (CLI e saída)
   - **Critério de aceite:** `tests/test_e2e_exemplo.py` executa a CLI real (`reembolso calcular --input exemplos/despesas-exemplo.json --output <tmp>`) via `subprocess` (exit code `0`) e valida no JSON gerado:
     - `colaborador` e `periodo` idênticos à entrada;
@@ -59,6 +59,6 @@
 | `RF-05`, `RF-06` | `T-005` | `tests/test_rf05_rf06_viagem_tetos.py` | Concluída (`6ad504d`) |
 | `RF-07` | `T-006` | `tests/test_rf07_hospedagem.py` | Concluída (`3e60ebe`) |
 | `RF-08` | `T-007` | `tests/test_rf08_cli_serializer.py` | Concluída (`edf5550`) |
-| `RF-01`..`RF-08` (E2E) | `T-008` | `tests/test_e2e_exemplo.py` | Pendente |
+| `RF-01`..`RF-08` (E2E) | `T-008` | `tests/test_e2e_exemplo.py` | Concluída (`db74706`) |
 
 
