@@ -10,6 +10,26 @@ Ordem cronológica inversa: a mais recente primeiro.
 
 ---
 
+## D-004 — Política externa por centro de custo (`politica-v4.json`, Envelope) · `2026-12-18`
+
+**Gatilho:** Mudança de requisito (Dia 2 / Envelope): limites passam a variar por `centro_custo` em arquivo externo (`exemplos/envelope/politica-v4.json`), com nova categoria `representacao` em `CC-COMERCIAL`, bloqueio de `hospedagem` em `CC-ENG-PLATAFORMA`, omissão de `hospedagem` em `CC-ADM` e fallback `padrao` para CCs ausentes (`CC-SUPORTE-N2`).
+
+**O que mudou na spec:**
+- **Seção 2 (CLI e Saída):** adicionada flag opcional `--politica <politica.json>` (omissão usa política padrão embutida v3); validada `vigencia` da política contra `periodo.inicio`; corrigida consistência do exemplo (`1000.0`) e clarificada redação para "até 2 casas decimais" em números JSON.
+- **Seção 3 (Ambiguidades #13–#19):** definidas política opcional na CLI, lista fechada por CC (sem herança parcial do `padrao` quando o CC está em `centros_custo`), fallback para `padrao` quando ausente, manutenção da regra de `em_viagem = false` sem hospedagem elegível, regras gerais para `representacao`, recusa de categoria bloqueada/omitida em `RF-02` e normalização de `centro_custo` (`strip().upper()`) e categorias (`strip().lower()`).
+- **Seção 4 (`RF-01`..`RF-07`):** parametrizados limites, `nota_fiscal_obrigatoria_acima_de`, `acrescimo_em_viagem_percentual` e `periodicidade` (`"dia"` | `"diaria"`) a partir da política efetiva do CC.
+- **Seção 6 (`O que fica em aberto`):** atualizada Ambiguidade #5 (`em_viagem`) e adicionada Ambiguidade #20 / A7 sobre a semântica do campo `vigencia` (decisão provisória: início de vigência, erro se `periodo.inicio < vigencia`).
+
+**Por quê:** Desacoplar regras financeiras mutáveis do código-fonte e fechar todas as ambiguidades de borda antes de alterar `src/` e `tests/`.
+
+**O que isso invalidou:** Constantes hardcoded de tetos e categorias em `engine.py` (substituídas por `PoliticaEfetiva`, mantendo política padrão embutida para retrocompatibilidade quando `--politica` é omitida). Os testes existentes sem `--politica` continuam válidos.
+
+**Tasks afetadas:** Adicionadas `T-010`, `T-011` e `T-012` na Fase 5 de `tasks.md`.
+
+**Custo:** 4 arquivos de planejamento/spec (`spec.md`, `plan.md`, `DECISIONS.md`, `tasks.md`) atualizados antes da implementação.
+
+---
+
 ## D-003 — Registro da provisoriedade das diárias de hospedagem (Ambiguidade #6) · `2026-12-15`
 
 **Gatilho:** Revisão do usuário identificando que a extração de diárias por texto livre (`RF-07` / Ambiguidade #6) também é uma decisão provisória pela ausência de campo estruturado e de fonte externa de viagens.

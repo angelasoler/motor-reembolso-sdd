@@ -44,7 +44,17 @@
 
 ## Fase 5 — Envelope (Dia 2)
 
-<Novas tasks a partir da mudança de requisito. Numeração continua a partir de T-010 — não renumere tasks anteriores.>
+- [ ] **T-010** — Modelos e módulo de política externa (`models.py`, `policy.py`)
+  - **Requisitos:** `RF-01` (Carga e validação de política), Seção 2 (`--politica` e `vigencia`), Seção 3 (#13–#15, #19), Seção 6 (`A7`)
+  - **Critério de aceite:** `tests/test_politica.py` passa cobrindo parsing JSON com `Decimal`, validação de schema obrigatório, erro quando `periodo.inicio < vigencia`, normalização (`centro_custo` `strip().upper()`, categorias `strip().lower()`), política padrão embutida, lista fechada por CC (`CC-ADM`), bloqueio `limite <= 0` (`CC-ENG-PLATAFORMA`) e fallback `padrao` (`CC-SUPORTE-N2`); `ruff check .` e `ruff format --check .` passam.
+
+- [ ] **T-011** — Parametrizar motor de regras com `PoliticaEfetiva` (`engine.py`)
+  - **Requisitos:** `RF-02`, `RF-04`, `RF-05`, `RF-06`, `RF-07`, Seção 3 (#15–#18)
+  - **Critério de aceite:** `processar_despesas(entrada, politica=None)` (com default para política padrão embutida) mantém todos os testes anteriores passando e novos testes unitários cobrem: recusa em `RF-02` para categoria omitida ou `limite <= 0`, `em_viagem == false` quando `hospedagem` é bloqueada, categoria `representacao` (`CC-COMERCIAL`) com FIFO diário, NF > `nota_fiscal_obrigatoria_acima_de` e acréscimo de viagem; `ruff check .` e `ruff format --check .` passam.
+
+- [ ] **T-012** — Integrar `--politica` na CLI, testes E2E v4 e `README.md` (`cli.py`, `tests/test_e2e_exemplo.py`, `README.md`)
+  - **Requisitos:** Seção 2 (CLI `--politica`), `RF-01`..`RF-08`
+  - **Critério de aceite:** `reembolso calcular --input ... --output ... [--politica ...]` aceita `--politica` opcional, retorna exit code `≠ 0` em política inválida/inexistente ou `periodo.inicio < vigencia`; `tests/test_e2e_exemplo.py` valida execução sem `--politica` e com `--politica exemplos/envelope/politica-v4.json` (incluindo `CC-ENG-PLATAFORMA` com `em_viagem == false`, `CC-COMERCIAL` e fallback `CC-SUPORTE-N2`); `README.md` atualizado; `pytest -q`, `ruff check .` e `ruff format --check .` passam.
 
 ---
 
@@ -60,5 +70,8 @@
 | `RF-07` | `T-006` | `tests/test_rf07_hospedagem.py` | Concluída (`3e60ebe`) |
 | `RF-08` | `T-007` | `tests/test_rf08_cli_serializer.py` | Concluída (`edf5550`) |
 | `RF-01`..`RF-08` (E2E) | `T-008` | `tests/test_e2e_exemplo.py` | Concluída (`db74706`) |
+| Política v4 (parser/resolução) | `T-010` | `tests/test_politica.py` | Pendente |
+| Motor parametrizado por CC | `T-011` | `tests/test_rf02_elegibilidade.py`, `tests/test_rf05_rf06_viagem_tetos.py` | Pendente |
+| CLI `--politica` + E2E v4 | `T-012` | `tests/test_e2e_exemplo.py` | Pendente |
 
 
